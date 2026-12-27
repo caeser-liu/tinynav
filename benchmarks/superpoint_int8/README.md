@@ -46,13 +46,17 @@ All outputs were finite and all valid points in bounds. Mean cosine similarity w
 
 [Evaluation thresholds](criteria.json) were fixed before running the final split. The block bootstrap in the analysis script resamples 20 contiguous groups of eight pairs with replacement 5000 times. Its descriptive 95% intervals for the changes are [-0.067, +0.113] pp for stereo and [-0.504, -0.150] pp for the known warp. There is a small, measurable warp loss. This is one recording, with no navigation trials, trajectory ground truth or safety claim. Extreme synthetic noise can increase detections sharply.
 
+## Do the features still track motion?
+
+[Step-by-step pose replay and order sensitivity](MOTION.md) reuse the AGX Orin outputs. TinyNav's PnP solver returned success on 159/159 temporal pairs in both paths. Median rotation gap to raw gyroscope integration was 0.258° for FP16 and 0.268° for INT8. The largest disagreement occurred during a 21° turn. Run `python "$B/analyze_motion.py"` with NumPy to inspect the measurements. This diagnostic does not establish trajectory accuracy.
+
 ## Reproduce from source
 
 Use separate environments for offline calibration and target TensorRT. Saved TensorRT plans depend on hardware and versions. Run commands at the checkout root unless a new working directory is specified. Keep normal Python assertions enabled.
 
 ### 1. Prepare the reference recording
 
-Use [UniflexAI's public sequence](https://huggingface.co/datasets/UniflexAI/rosbag2_go2_exposure_1k/tree/e34e2a7239e34a0bddd27eb72f7f49823edc86d1). The SQLite reader accesses the two rectified infrared image topics only.
+Use [UniflexAI's public sequence](https://huggingface.co/datasets/UniflexAI/rosbag2_go2_exposure_1k/tree/e34e2a7239e34a0bddd27eb72f7f49823edc86d1). The image extractor reads the two rectified infrared streams. The optional motion comparison also reads camera calibration and raw gyroscope samples.
 
 ```sh
 set -eu

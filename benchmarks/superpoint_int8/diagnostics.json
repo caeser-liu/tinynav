@@ -1,0 +1,10 @@
+{
+  "purpose": "Secondary diagnostics of real left-to-left tracking on the existing 160-frame test split. The stereo/warp results were already known. Models and split unchanged.",
+  "cases": 159,
+  "report_all": ["PnP successes", "temporal matches", "total PnP inliers", "p50 and p95 angular gap to raw gyroscope integration", "absolute turn-magnitude gap", "reverse-direction control", "between-model angle and translation spread"],
+  "turn_subset": "gyro turn >= 2 deg",
+  "max_tail_examples": 3,
+  "reverse_control": "Invert one rotation only, as a sign/convention smoke test",
+  "notes": "No pass/fail cutoff. Raw gyro in the optical frame is a cross-check, not a ground truth pose. No dynamics, rotation bias or lag fitted. Same Retinify FP32 depth and FP16 LightGlue. No image, model, or threshold changes.",
+  "repeats": 2
+}
