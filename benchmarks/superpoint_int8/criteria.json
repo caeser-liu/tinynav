@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-27T08:12:49Z",
+  "sha": "3fc8e19dea6da27b7e0117c290f795c8b59e22d0a2e5310dfb8397f0a50e0a4b",
+  "set": "160 held-out pairs uniformly selected by floor(linspace(2551,3827,160)) from 3866 IR pairs, chronological, left+right + deterministic warp for each. No tuning using this test set.",
+  "gates": {
+    "finite": "all outputs",
+    "bounds": "all valid kpts",
+    "geometric": "with official FP16 LightGlue, raw 848x480 coordinates, y error <=3px & non-negative disparity, known homography <=3px; valid matches only; max -1pp stereo and -1.5pp warp precision difference and inlier totals >=95% both vs FP16",
+    "n": "within 5% count",
+    "cos": 0.99,
+    "latency": "lower median smoothed graph latency with no p95 regression, same profile within platform, primary Jetson only"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "version": "8.5.2.2",
+  "shape": [
+    320,
+    424
+  ],
+  "io": {
+    "image": [
+      [
+        1,
+        1,
+        320,
+        424
+      ],
+      "uint8"
+    ],
+    "keypoint_threshold": [
+      [
+        1,
+        1
+      ],
+      "float32"
+    ],
+    "mask": [
+      [
+        1,
+        512
+      ],
+      "bool"
+    ],
+    "kpts": [
+      [
+        1,
+        512,
+        2
+      ],
+      "float32"
+    ],
+    "scores": [
+      [
+        1,
+        512
+      ],
+      "float32"
+    ],
+    "descps": [
+      [
+        1,
+        512,
+        256
+      ],
+      "float16"
+    ]
+  },
+  "int8": {
+    "raw": [],
+    "opt": [
+      "conv1a.weight + conv1a.weight_q_op + Conv_9 + Relu_10",
+      "conv1b.weight + conv1b.weight_q_op + Conv_11 + Relu_12",
+      "conv2a.weight + conv2a.weight_q_op + Conv_14 + Relu_15",
+      "conv2b.weight + conv2b.weight_q_op + Conv_16 + Relu_17",
+      "conv3a.weight + conv3a.weight_q_op + Conv_19 + Relu_20",
+      "conv3b.weight + conv3b.weight_q_op + Conv_21 + Relu_22",
+      "conv4a.weight + conv4a.weight_q_op + Conv_24 + Relu_25",
+      "conv4b.weight + conv4b.weight_q_op + Conv_26 + Relu_27",
+      "convPa.weight + convPa.weight_q_op + Conv_28 + Relu_29 || convDa.weight + convDa.weight_q_op + C"
+    ]
+  },
+  "inner": 12
+}
