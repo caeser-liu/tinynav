@@ -50,6 +50,10 @@ All outputs were finite and all valid points in bounds. Mean cosine similarity w
 
 [Step-by-step pose replay and order sensitivity](MOTION.md) reuse the AGX Orin outputs. TinyNav's PnP solver returned success on 159/159 temporal pairs in both paths. Median rotation gap to raw gyroscope integration was 0.258° for FP16 and 0.268° for INT8. The largest disagreement occurred during a 21° turn. Run `python "$B/analyze_motion.py"` with NumPy to inspect the measurements. This diagnostic does not establish trajectory accuracy.
 
+## How do both versions compare to recorded ground truth?
+
+The [TUM RGB-D replay](tum/README.md) checks 1,380 primary pairs using registered depth. Both paths solved every pair. The 95th percentile translation error rose from 47.83 to 63.29 mm on 86 rapid turns. Run `python -B benchmarks/superpoint_int8/tum/verify.py` from the repository root to inspect the measurements, including all changes across a 50 mm and 2° threshold.
+
 ## Reproduce from source
 
 Use separate environments for offline calibration and target TensorRT. Saved TensorRT plans depend on hardware and versions. Run commands at the checkout root unless a new working directory is specified. Keep normal Python assertions enabled.

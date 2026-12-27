@@ -1,0 +1,26 @@
+{
+  "recording": "xyz",
+  "archive_sha256": "a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98",
+  "input_tensor_sha256": "9d1b31bcdeeb34b1de8b60c1f90b794cde7a70f334cb08524a88a47a606f9e95",
+  "frames": 798,
+  "counts": {
+    "3": {
+      "total": 795,
+      "missing_pose": 7,
+      "missing_depth": 0,
+      "eligible": 788
+    },
+    "1": {
+      "total": 797,
+      "missing_pose": 5,
+      "missing_depth": 0,
+      "eligible": 792
+    },
+    "9": {
+      "total": 789,
+      "missing_pose": 8,
+      "missing_depth": 0,
+      "eligible": 781
+    }
+  }
+}

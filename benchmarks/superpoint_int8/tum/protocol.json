@@ -1,0 +1,19 @@
+{
+  "revision": 1,
+  "models": {
+    "reference": "dca1b6620d731a97f42b6c7f68e693de24e693cc9d126ccb5b0d19d52ff9891a",
+    "candidate": "3fc8e19dea6da27b7e0117c290f795c8b59e22d0a2e5310dfb8397f0a50e0a4b"
+  },
+  "recordings": ["xyz", "desk"],
+  "protocol": "All RGB frames, sorted by rgb.txt. Compare i -> i+k. Primary lag 3, sensitivity lags 1 and 9. No sample rejection based on model output.",
+  "lags": [3, 1, 9],
+  "depth_max_s": 0.020,
+  "gt_max_bracket_s": 0.025,
+  "synchronization": "End image nearest pre-registered depth. Ties use earlier timestamp. Both RGB poses need bracketed ground truth. No temporal or spatial alignment fit.",
+  "camera": [525.0, 525.0, 319.5, 239.5],
+  "motion": "TinyNav estimate_pose(prev, curr, current_depth, K) + same FP16 LightGlue. Seed 17 before each PnP call. T_gt = inv(T_world_prev) @ T_world_curr.",
+  "summary": "Return PnP solves, all eligible pairs within both 0.05 m and 2 degrees, matches and inliers. Report medians and 95th percentiles over solved pairs, accompanied by paired deltas over common solves. Check tail cases and slow/fast turns. No full SLAM claim.",
+  "translation_limit_m": 0.05,
+  "rotation_limit_deg": 2.0,
+  "fast_turn_deg": 5.0
+}

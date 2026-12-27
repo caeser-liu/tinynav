@@ -1,0 +1,26 @@
+{
+  "recording": "desk",
+  "archive_sha256": "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c",
+  "input_tensor_sha256": "3a129d907fdace5cd9e915b3d78fc3ae96984b14355e202f261c39507d094f26",
+  "frames": 613,
+  "counts": {
+    "3": {
+      "total": 610,
+      "missing_pose": 4,
+      "missing_depth": 14,
+      "eligible": 592
+    },
+    "1": {
+      "total": 612,
+      "missing_pose": 3,
+      "missing_depth": 16,
+      "eligible": 593
+    },
+    "9": {
+      "total": 604,
+      "missing_pose": 4,
+      "missing_depth": 8,
+      "eligible": 592
+    }
+  }
+}
