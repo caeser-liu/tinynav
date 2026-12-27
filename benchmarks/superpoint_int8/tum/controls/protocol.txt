@@ -1,0 +1,7 @@
+Design recorded after the original TUM result and 128-shuffle study, before the following replay. This is exploratory. No tuning or benchmark redefinition.
+Use archived AGX Orin outputs and identical FP16 LightGlue. Recover every saved match count, inlier count, decision, and pose error to absolute 1e-7 before analysis. Freeze the matched pairs with valid depth. The original OpenCV solvePnPRansac uses EPNP, 2 px, confidence .999, seed 17 and default iterations.
+Primary: 3-frame lag, all eligible pairs and >=5 degree turns. Secondary: 1 and 9 frames, no extra filtering. Report medians, p95, solved, both 50 mm and 2 deg. No change to the original trial, no parameter selection.
+A. Pure ordering. Same correspondences independently for each precision, sorted by later (y,x), then earlier (y,x).
+B. Shared set. Match both pixel endpoints exactly and preserve the order in which they appear on each side. On identical inputs force common order as a negative control. Subset is diagnostic only.
+C. Fix the original input order. Refit the original consensus only with LM. Separately, start from the same original pose and do three damped Gauss-Newton updates with Cauchy weights at 2 pixels over *all* valid correspondences. Do not access reference data in the fit. Leave the pose unchanged if no step improves the loss. Include latency separate from the detector.
+D. Fixed three-step refit of the sorted run to measure remaining sensitivity under the same perturbation. Never select by reference or change runtime behavior.

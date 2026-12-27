@@ -24,6 +24,8 @@ Eight pairs fell outside the two limits and five moved inside. At one frame the 
 
 For all 86 rapid turns (85 from desk), take each pair’s median translation error across 128 orders and then the p95 across pairs. The result is 46.75 vs 48.18 mm. The pass decision changed with order for 29 FP16 and 27 INT8 pairs. This diagnostic leaves the original 47.83 vs 63.29 mm result in place. The two models can produce different correspondences, so the experiment cannot separate every quantization effect from sampling effects. See [per-pair results](results/desk/turn_summary.csv) and the [xyz counterpart](results/xyz/turn_summary.csv).
 
+[Follow-up on point order and fr1/rpy](controls/README.md) repeats the comparison on 483 more fast turns. It includes a separate three-step pose refit, the two INT8 pass regressions in that subset and a standalone Orin CPU timing check. The original results below remain unchanged.
+
 ## What was held fixed
 
 - Neither sequence was used for calibration or refinement. The comparison uses external registered depth for the later frame. It measures relative pose pair by pair. Full trajectories, loop closure, onboard depth estimation and closed-loop navigation remain untested.

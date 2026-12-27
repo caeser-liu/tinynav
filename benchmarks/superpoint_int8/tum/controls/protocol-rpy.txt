@@ -1,0 +1,5 @@
+Transfer experiment, specified before downloading Freiburg 1 RPY. No change to model weights, no parameter search and no trial-based sample exclusion.
+- Use the official Freiburg 1 rpy RGB-D archive. Select this sequence for rotational motion because 85 of the original 86 fast turns came from one recording.
+- Rebuild both plans with the same ONNX hashes on the same AGX Orin. Use all frames, the original intrinsics, time guards and target 320 by 424. One TensorRT 10.7 FP16 LightGlue plan scores both on the workstation. Use all lags. Keep 3 as primary. Freeze correspondences after replay. Check raw and candidate pose statistics against a second invocation.
+- Apply the identical seven controls. Primary comparison: p95 translation error and pass count on turns >=5 degrees, lag 3. Also show all pairs. Record outcomes even if not improved. As in the original diagnostic, pass means <=50 mm and <=2 degrees together. No use of pose ground truth in estimation.
+- Keep detector GPU and separate CPU benchmark numbers separate. No robot deployment or end-to-end timing.

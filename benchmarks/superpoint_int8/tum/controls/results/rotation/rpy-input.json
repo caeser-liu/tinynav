@@ -1,0 +1,26 @@
+{
+  "recording": "rpy",
+  "archive_sha256": "78103722a25873dbbb4de027eaa8c810a6382100691f02b6cf95c3adc91c4ac1",
+  "input_tensor_sha256": "a90e88a12d74719bdedd8c361933f178ab51b9023de1f6bee3614f9beccf5e02",
+  "frames": 723,
+  "counts": {
+    "3": {
+      "total": 720,
+      "missing_pose": 11,
+      "missing_depth": 0,
+      "eligible": 709
+    },
+    "1": {
+      "total": 722,
+      "missing_pose": 9,
+      "missing_depth": 0,
+      "eligible": 713
+    },
+    "9": {
+      "total": 714,
+      "missing_pose": 14,
+      "missing_depth": 0,
+      "eligible": 700
+    }
+  }
+}

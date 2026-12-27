@@ -1,0 +1,114 @@
+{
+  "input_sha256": "4caeffd128f447c4909c7b0931367df35414c4a54b16c483f337458976fdb1be",
+  "mode": "one warm up, then 7 passes alternating forward and reverse. Per-pose median, then linear quantiles across poses. CPU time is elapsed call time without I/O or baseline solver.",
+  "workstation": {
+    "rows": 2760,
+    "runs": 7,
+    "step_mismatches": 0,
+    "max_translation_m": 8.07390442107e-16,
+    "max_rvec_norm_rad": 9.00506970036e-16,
+    "fp16_all": {
+      "n": 1380,
+      "p50_us": 32.73,
+      "p95_us": 37.23915
+    },
+    "fp16_turn": {
+      "n": 86,
+      "p50_us": 25.351,
+      "p95_us": 30.707
+    },
+    "int8_all": {
+      "n": 1380,
+      "p50_us": 32.672,
+      "p95_us": 37.14805
+    },
+    "int8_turn": {
+      "n": 86,
+      "p50_us": 25.8175,
+      "p95_us": 30.2155
+    }
+  },
+  "orin": [
+    {
+      "rows": 2760,
+      "runs": 7,
+      "step_mismatches": 0,
+      "max_translation_m": 6.50787818071e-16,
+      "max_rvec_norm_rad": 9.64869664907e-16,
+      "fp16_all": {
+        "n": 1380,
+        "p50_us": 87.132,
+        "p95_us": 99.13355
+      },
+      "fp16_turn": {
+        "n": 86,
+        "p50_us": 66.381,
+        "p95_us": 79.70075
+      },
+      "int8_all": {
+        "n": 1380,
+        "p50_us": 87.196,
+        "p95_us": 99.35755
+      },
+      "int8_turn": {
+        "n": 86,
+        "p50_us": 67.5975,
+        "p95_us": 80.069
+      }
+    },
+    {
+      "rows": 2760,
+      "runs": 7,
+      "step_mismatches": 0,
+      "max_translation_m": 6.50787818071e-16,
+      "max_rvec_norm_rad": 9.64869664907e-16,
+      "fp16_all": {
+        "n": 1380,
+        "p50_us": 87.548,
+        "p95_us": 99.772
+      },
+      "fp16_turn": {
+        "n": 86,
+        "p50_us": 66.589,
+        "p95_us": 79.885
+      },
+      "int8_all": {
+        "n": 1380,
+        "p50_us": 87.676,
+        "p95_us": 99.996
+      },
+      "int8_turn": {
+        "n": 86,
+        "p50_us": 67.581,
+        "p95_us": 80.348
+      }
+    },
+    {
+      "rows": 2760,
+      "runs": 7,
+      "step_mismatches": 0,
+      "max_translation_m": 6.50787818071e-16,
+      "max_rvec_norm_rad": 9.64869664907e-16,
+      "fp16_all": {
+        "n": 1380,
+        "p50_us": 87.196,
+        "p95_us": 99.292
+      },
+      "fp16_turn": {
+        "n": 86,
+        "p50_us": 66.525,
+        "p95_us": 80.18075
+      },
+      "int8_all": {
+        "n": 1380,
+        "p50_us": 87.276,
+        "p95_us": 99.32305
+      },
+      "int8_turn": {
+        "n": 86,
+        "p50_us": 67.629,
+        "p95_us": 79.96475
+      }
+    }
+  ]
+}
