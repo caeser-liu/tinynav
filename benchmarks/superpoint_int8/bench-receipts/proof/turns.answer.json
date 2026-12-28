@@ -1,0 +1,29 @@
+{
+  "claim": {
+    "key": "turns",
+    "query": "rapid turns tail",
+    "scope": "TUM xyz + desk / lag 3 / reference rotation >= 5 degrees / original point order",
+    "values": {
+      "records": 86,
+      "passesBefore": 80,
+      "passesAfter": 78,
+      "gained": 1,
+      "lost": 3,
+      "p95mm": [
+        47.83,
+        63.29
+      ],
+      "fromDesk": 85
+    },
+    "text": "On 86 fast turns translation error p95 rose from 47.83 mm with FP16 to 63.29 mm with INT8. 85 came from desk. This subset is sensitive to point order and says little about other routes.",
+    "observations": "e817b639c8ca9f696e10cb2cec643df745a98c47e318436d165d2f04f44285b6"
+  },
+  "citation": {
+    "version": "knolo-verified-answer-v1",
+    "bundleSha256": "sha256-dcb4e6c68fa36334cab2e796b83f2b47a2157fb59d6bde69a43b82562efcb5a7",
+    "pack": {
+      "byteSha256": "dad2e162f35a7450a945bc859688c67990c3cc1a3e690863c2c57e6e29c45f49",
+      "stateRoot": "sha256-57f1666308d10272dd21184a0a28f7d7dd14ba5ac139a32b926922ebaed8c823"
+    }
+  }
+}

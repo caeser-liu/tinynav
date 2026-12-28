@@ -1,0 +1,21 @@
+{
+  "name": "bench-receipts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Replay paired latency and pose measurements, then bind the benchmark report to a local Knolo receipt.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/bench.test.mjs",
+    "start": "node src/replay.mjs",
+    "report": "node src/report.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}

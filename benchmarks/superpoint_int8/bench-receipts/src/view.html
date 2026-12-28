@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bench receipts · SuperPoint</title>
+    <style>
+      :root {
+        font:
+          15px/1.5 'Segoe UI',
+          Arial,
+          'Microsoft Yahei',
+          sans-serif;
+        color: #111;
+        background: white;
+        --mono: 'Cascadia Mono', Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1178px;
+        margin: 0 auto;
+        padding: 18px clamp(15px, 4vw, 48px) 52px;
+      }
+      header,
+      nav,
+      .rail,
+      .head,
+      .pairname,
+      .ctrl {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      header {
+        font: 600 12px var(--mono);
+        letter-spacing: 0.07em;
+        border-bottom: 2px solid;
+        padding-bottom: 15px;
+      }
+      header span {
+        display: inline-block;
+        margin-left: 17px;
+        color: #666;
+        font-weight: 400;
+      }
+      button,
+      select {
+        border: 1px solid #aaa;
+        background: white;
+        color: #111;
+        border-radius: 0;
+        min-height: 35px;
+        font: inherit;
+        padding: 6px 11px;
+        cursor: pointer;
+        max-width: 100%;
+      }
+      button:hover,
+      select:hover {
+        border-color: #111;
+        background: #eee;
+      }
+      button[aria-pressed='true'] {
+        background: #171717;
+        color: white;
+        border-color: #171717;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px double;
+        outline-offset: 3px;
+      }
+      header button {
+        font: 13px var(--mono);
+      }
+      .kicker,
+      small,
+      .mono {
+        font: 12px/1.45 var(--mono);
+      }
+      .kicker {
+        letter-spacing: 0.05em;
+        color: #555;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        text-wrap: balance;
+        font-size: clamp(34px, 4.15vw, 60px);
+        line-height: 1.1;
+        letter-spacing: -0.048em;
+        font-weight: 720;
+      }
+      html:lang(zh) h1 {
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        font-size: clamp(20px, 2vw, 26px);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 1.36;
+      }
+      .intro {
+        padding: 31px 0 24px;
+      }
+      .intro p {
+        margin-top: 13px;
+        color: #444;
+        max-width: 820px;
+        font-size: 16px;
+      }
+      .numbers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-block: 1px solid;
+        padding: 15px 0 17px;
+        gap: 20px;
+      }
+      .numbers > div + div {
+        border-left: 1px solid #aaa;
+        padding-left: clamp(10px, 2vw, 32px);
+      }
+      .numbers b {
+        display: block;
+        font-size: clamp(26px, 3vw, 40px);
+        line-height: 1.22;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        margin: 3px 0;
+      }
+      .numbers b i {
+        font: 400 0.57em var(--mono);
+        margin-left: 3px;
+        letter-spacing: 0;
+      }
+      .numbers small {
+        color: #555;
+      }
+      .rail {
+        margin: 29px 0 12px;
+      }
+      .group {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .group button {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+      .spread {
+        display: grid;
+        grid-template-columns: 1.04fr 1fr;
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      #plot {
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        cursor: crosshair;
+        touch-action: manipulation;
+      }
+      #plot text {
+        font-family: var(--mono);
+        font-size: 12px;
+        fill: #151515;
+      }
+      figcaption,
+      .dim {
+        color: #505050;
+        font-size: 14px;
+      }
+      .report {
+        min-width: 0;
+        padding-top: 13px;
+      }
+      .pairname {
+        padding: 15px 0 9px;
+      }
+      .pairname strong {
+        font: 600 clamp(19px, 2.2vw, 27px) var(--mono);
+      }
+      #verdict {
+        font: 600 13px/1.4 var(--mono);
+        border-bottom: 2px solid;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 9px 0;
+        border-bottom: 1px solid #ddd;
+        text-align: right;
+      }
+      th {
+        color: #575757;
+        font-weight: 400;
+        font-size: 14px;
+      }
+      td {
+        font: 15px var(--mono);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        font-family: inherit;
+      }
+      .ctrl {
+        margin-top: 16px;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .ctrl div {
+        display: flex;
+        gap: 5px;
+      }
+      .ctrl button {
+        min-width: 40px;
+        font-size: 19px;
+        padding: 1px 9px;
+      }
+      .ctrl #pair {
+        max-width: 205px;
+        flex: 1;
+        min-width: 146px;
+      }
+      .focus {
+        padding: 15px 0;
+        margin-top: 17px;
+        border-top: 2px solid;
+      }
+      .focus h3 {
+        margin-bottom: 6px;
+      }
+      #cohort {
+        padding-top: 4px;
+      }
+      .proof {
+        margin-top: 26px;
+        border-top: 2px solid;
+        padding-top: 19px;
+      }
+      .proof .head {
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .proof header {
+        font-family: inherit;
+      }
+      #answers {
+        margin: 14px 0 12px;
+      }
+      .proof p {
+        max-width: 80ch;
+        margin: 8px 0;
+      }
+      blockquote {
+        margin: 0;
+        padding: 14px 18px;
+        background: #f5f5f5;
+        border-left: 3px solid;
+        font-size: 16px;
+      }
+      .check {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+        padding: 13px 0;
+        border-bottom: 1px solid #aaa;
+      }
+      .check h3 {
+        margin-bottom: 4px;
+      }
+      .check b {
+        display: block;
+        font: 600 14px var(--mono);
+        margin-bottom: 5px;
+      }
+      .check span {
+        font-size: 14px;
+      }
+      details {
+        border-bottom: 1px solid #aaa;
+        padding: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 15px;
+      }
+      code,
+      pre {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        font: 13px/1.55 var(--mono);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      footer {
+        margin-top: 22px;
+        font-size: 13px;
+      }
+      #trial {
+        margin: 13px 0 7px;
+      }
+      #trial select {
+        margin-left: 8px;
+      }
+      noscript {
+        padding: 14px;
+      }
+      @media (max-width: 830px) {
+        .rail {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .spread {
+          gap: 18px;
+        }
+        .report select {
+          font-size: 14px;
+        }
+        .ctrl {
+          flex-wrap: wrap;
+        }
+        .numbers small {
+          font:
+            12px/1.45 'Segoe UI',
+            Arial,
+            sans-serif;
+        }
+        .kicker {
+          letter-spacing: 0;
+        }
+      }
+      @media (max-width: 700px) {
+        header span {
+          display: none;
+        }
+        .spread {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        figure {
+          max-width: 490px;
+          margin: auto;
+        }
+        .intro {
+          padding-top: 22px;
+        }
+        .intro p {
+          font-size: 15px;
+        }
+        .numbers {
+          grid-template-columns: 1fr;
+          gap: 7px;
+          padding: 12px 0;
+        }
+        .numbers > div,
+        .numbers > div + div {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          border: 0;
+          padding: 0;
+          gap: 0 9px;
+          align-items: center;
+        }
+        .numbers b {
+          grid-row: 1/3;
+          grid-column: 2;
+          font-size: 25px;
+        }
+        .numbers small {
+          font-size: 13px;
+        }
+        .rail {
+          margin-top: 24px;
+        }
+        .group button {
+          padding: 5px 8px;
+        }
+        .report {
+          padding-top: 9px;
+        }
+        .ctrl select {
+          max-width: 100%;
+        }
+        .ctrl #pair {
+          flex-grow: 1;
+        }
+        .check {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        #trial select {
+          margin: 8px 0 0;
+          width: 100%;
+        }
+        #trial label {
+          display: block;
+        }
+        blockquote {
+          font-size: 15px;
+          padding: 12px 14px;
+        }
+        header {
+          font-size: 11px;
+        }
+        .numbers div div {
+          font-size: 11px;
+        }
+        .pairname strong {
+          font-size: 19px;
+        }
+      }
+      @media (max-width: 387px) {
+        .numbers b {
+          font-size: 21px;
+        }
+        .numbers small {
+          font-size: 12px;
+        }
+        .group button {
+          font-size: 13px;
+        }
+        .ctrl #filter {
+          width: 100%;
+        }
+      }
+      @media print {
+        header button,
+        .ctrl button,
+        #trial {
+          display: none;
+        }
+        .spread {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .proof {
+          break-before: page;
+        }
+        body {
+          max-width: 100%;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>FOLDLEAF / 01 <span>SUPERPOINT · AGX ORIN · TUM RGB-D</span></div>
+      <button id="lang">中文</button>
+    </header>
+    <noscript
+      >This local comparison needs JavaScript. Alternatively run node src/replay.mjs verify.</noscript
+    >
+    <main>
+      <div class="intro">
+        <h1 id="title"></h1>
+        <p id="lead"></p>
+      </div>
+      <div class="numbers" id="numbers"></div>
+      <div class="rail">
+        <h2 id="first"></h2>
+        <nav class="group" id="tabs" aria-label="Replay set"></nav>
+      </div>
+      <div class="spread">
+        <figure>
+          <svg
+            id="plot"
+            viewBox="0 0 474 448"
+            role="img"
+            aria-label="Pairwise translation errors"
+          ></svg>
+          <figcaption id="legend"></figcaption>
+        </figure>
+        <section class="report" aria-label="Selected record">
+          <p class="dim" id="cohort"></p>
+          <div class="pairname"><strong id="point"></strong><span id="verdict"></span></div>
+          <table id="metrics"></table>
+          <div class="ctrl">
+            <select id="filter" aria-label="Outcome"></select
+            ><select id="pair" aria-label="Frame pair"></select>
+            <div>
+              <button id="prev" aria-label="Previous">←</button
+              ><button id="next" aria-label="Next">→</button>
+            </div>
+          </div>
+          <div class="focus">
+            <h3 id="why"></h3>
+            <p id="desc"></p>
+          </div>
+        </section>
+      </div>
+      <section class="proof">
+        <div class="head">
+          <h2 id="second"></h2>
+          <span class="kicker">KNOLO / CLI 6.2.11</span>
+        </div>
+        <p id="hint" class="dim"></p>
+        <nav class="group" id="answers" aria-label="Evidence"></nav>
+        <div id="trial">
+          <label for="mode" id="try"></label
+          ><select id="mode"></select>
+        </div>
+        <blockquote id="statement" lang="en"></blockquote>
+        <div class="check" aria-live="polite">
+          <div>
+            <h3 id="r1"></h3>
+            <b id="status1"></b><span id="reason1"></span>
+          </div>
+          <div>
+            <h3 id="r2"></h3>
+            <b id="status2"></b><span id="reason2"></span>
+          </div>
+        </div>
+        <details>
+          <summary id="details"></summary>
+          <pre id="ids"></pre>
+        </details>
+        <details>
+          <summary id="method"></summary>
+          <p id="methodtext"></p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="@@SOURCE@@" target="_blank" rel="noreferrer" id="source"></a> ·
+      <a
+        href="https://github.com/HiveForensics-AI/knolo-core/issues/294"
+        target="_blank"
+        rel="noreferrer"
+        >Knolo #294</a
+      >
+      <p style="margin-top: 8px">
+        Pose measurements adapted from
+        <a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset" target="_blank" rel="noreferrer"
+          >TUM RGB-D</a
+        >
+        · J. Sturm, N. Engelhard, F. Endres, W. Burgard and D. Cremers, IROS 2012. Frame matching,
+        interpolation and error aggregation ·
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer"
+          >CC BY 4.0</a
+        >
+      </p>
+    </footer>
+    <script type="application/json" id="data">
+      @@DATA@@
+    </script>
+    <script>
+      'use strict'
+      const $ = (id) => document.getElementById(id),
+        D = JSON.parse($('data').textContent)
+      let zh =
+          location.hash === '#zh' || (location.hash !== '#en' && navigator.language.startsWith('zh')),
+        tab = 1,
+        mode = 0,
+        active = 0,
+        filter = 0,
+        index = 0
+      const tr = (en, cn) => (zh ? cn : en),
+        set = (id, text) => ($(id).textContent = text),
+        choose = (id, labels, n) =>
+          ($(id).innerHTML = labels
+            .map((s, i) => '<option ' + (n === i ? 'selected' : '') + '>' + s + '</option>')
+            .join(''))
+      const labels = () => (tab === 2 ? ['INT8', '+ Cauchy'] : ['FP16', 'INT8'])
+      const groups = () => [D.all, D.all.filter((p) => p[1] >= 5), D.extra]
+      const a = (p) => p[2] <= 50 && p[3] <= 2,
+        b = (p) => p[4] <= 50 && p[5] <= 2
+      const code = (p) => (a(p) !== b(p) ? (a(p) ? 1 : 2) : 0)
+      function sorted() {
+        return groups()
+          [tab].slice()
+          .sort((x, y) => y[4] - y[2] - (x[4] - x[2]))
+      }
+      const filtered = () => sorted().filter((p) => !filter || code(p) === filter)
+      function buttons(id, items, now, cb) {
+        $(id).replaceChildren(
+          ...items.map((text, i) => {
+            let e = document.createElement('button')
+            e.textContent = text
+            e.setAttribute('aria-pressed', String(i === now))
+            e.onclick = () => {
+              cb(i)
+              $(id).children[i].focus({ preventScroll: true })
+            }
+            return e
+          }),
+        )
+      }
+      function paint() {
+        const v = sorted(),
+          rows = filtered(),
+          p = rows[index],
+          left = v.filter((x) => code(x) === 1).length,
+          right = v.filter((x) => code(x) === 2).length
+        buttons(
+          'tabs',
+          tr(['All pairs', 'Fast turns', 'Solver refit'], ['全部帧对', '快速转弯', '求解器对照']),
+          tab,
+          (i) => {
+            tab = i
+            filter = index = 0
+            paint()
+          },
+        )
+        set(
+          'cohort',
+          tr(
+            v.length +
+              ' pairs. ' +
+              left +
+              ' stopped passing, ' +
+              right +
+              ' started passing. Each pass needs translation ≤ 50 mm and rotation ≤ 2°.',
+            '共 ' +
+              v.length +
+              ' 对。' +
+              left +
+              ' 对从达标变为超限，' +
+              right +
+              ' 对从超限变为达标。达标需平移误差 ≤ 50 mm 且旋转误差 ≤ 2°。',
+          ),
+        )
+        choose(
+          'filter',
+          tr(
+            ['All ' + v.length, 'Lost ' + left, 'Gained ' + right],
+            ['全部 ' + v.length, '转为超限 ' + left, '转为达标 ' + right],
+          ),
+          filter,
+        )
+        choose(
+          'pair',
+          rows.map((x) => x[0].replace('/', ' ').replace('-', ' → ')),
+          index,
+        )
+        set('point', p[0].replace('/', ' ').replace('-', ' → '))
+        set(
+          'verdict',
+          code(p)
+            ? tr(['', 'PASS → FAIL', 'FAIL → PASS'], ['', '达标 → 超限', '超限 → 达标'])[code(p)]
+            : a(p)
+              ? tr('BOTH PASS', '均达标')
+              : tr('BOTH FAIL', '均超限'),
+        )
+        const [l, r] = labels(),
+          metric = (s, k) =>
+            '<tr><td>' +
+            s +
+            '</td><td>' +
+            p[k].toFixed(2) +
+            '</td><td>' +
+            p[k + 2].toFixed(2) +
+            '</td></tr>'
+        $('metrics').innerHTML =
+          '<thead><tr><th>' +
+          tr('Error', '误差') +
+          '</th><th>' +
+          l +
+          '</th><th>' +
+          r +
+          '</th></tr></thead><tbody>' +
+          metric(tr('Translation · mm', '平移 · mm'), 2) +
+          metric(tr('Rotation · °', '旋转 · °'), 3) +
+          '</tbody>'
+        const diff = p[4] - p[2],
+          sign = diff > 0 ? '+' : ''
+        set(
+          'why',
+          tr('Reference turn ', '参考转角 ') +
+            p[1].toFixed(2) +
+            '°   /   Δ ' +
+            sign +
+            diff.toFixed(2) +
+            ' mm',
+        )
+        const caution = tr(
+          [
+            'Choose Lost or Gained to inspect either direction.',
+            '85 of 86 fast turns come from one sequence, desk. Point order affects the pose estimate.',
+            'This separate rpy replay keeps INT8 features fixed and changes the solver. Both losses cross the rotation limit.',
+          ],
+          [
+            '两个方向的变化都会影响净值。切换筛选条件可逐对核查越界记录。',
+            '86 对快速转弯中有 85 对来自同一段 desk 录像。点的顺序也会影响位姿估计。',
+            '在独立的 rpy 录像上固定 INT8 特征，只更换求解器。两对从达标变为超限的样本都越过了旋转阈值。',
+          ],
+        )[tab]
+        set('desc', caution)
+        draw(v, p)
+      }
+      function draw(rows, pick) {
+        const [l, r] = labels(),
+          m = tab === 2 ? 120 : 100,
+          X = (n) => 57 + (375 * n) / m,
+          Y = (n) => 395 - (375 * n) / m
+        const line = (x, y, u, v, s) =>
+            '<line x1="' + x + '" y1="' + y + '" x2="' + u + '" y2="' + v + '" ' + s + '/>',
+          tx = (x, y, t, more = '') => '<text x="' + x + '" y="' + y + '" ' + more + '>' + t + '</text>'
+        let svg = '',
+          light = 'stroke="#ddd"',
+          dotted = 'stroke="#666" stroke-dasharray="4 5"'
+        for (let t = 0; t <= m; t += m === 120 ? 30 : 25) {
+          svg += line(X(t), 20, X(t), 395, light) + line(57, Y(t), 432, Y(t), light)
+          svg += tx(X(t), 414, t, 'text-anchor="middle"') + tx(46, Y(t) + 4, t, 'text-anchor="end"')
+        }
+        svg +=
+          line(57, 395, 432, 20, 'stroke="#444"') +
+          line(X(50), 20, X(50), 395, dotted) +
+          line(57, Y(50), 432, Y(50), dotted)
+        svg +=
+          tx(244, 440, l + ' · mm', 'text-anchor="middle"') +
+          tx(0, 0, r + ' · mm', 'text-anchor="middle" transform="translate(14 208) rotate(-90)"')
+        for (const p of rows) {
+          if (p === pick) continue
+          const f = !filter || code(p) === filter
+          svg +=
+            '<circle cx="' +
+            X(p[2]) +
+            '" cy="' +
+            Y(p[4]) +
+            '" r="' +
+            (code(p) ? 3.7 : 2.5) +
+            '" fill="' +
+            (code(p) ? '#111' : '#fff') +
+            '" stroke="#111" opacity="' +
+            (f ? (tab === 1 || code(p) ? 1 : 0.36) : 0.13) +
+            '"/>'
+        }
+        let x = X(pick[2]),
+          y = Y(pick[4]),
+          side = x > 300 ? -1 : 1,
+          dy = y < 80 ? 27 : -27,
+          qx = x + 16 * side,
+          qy = y + dy
+        svg += line(x, y, qx, qy, 'stroke="#111" stroke-width="1.4"')
+        svg +=
+          '<circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="8.5" stroke="#111" fill="#fff" stroke-width="2"/><circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="5"/>'
+        svg +=
+          '<rect x="' +
+          (qx + (side < 0 ? -124 : 0)) +
+          '" y="' +
+          (qy - 11) +
+          '" width="124" height="22" fill="#111"/>'
+        svg += tx(
+          qx + side * 62,
+          qy + 4,
+          pick[0].replace('/', ' ').replace('-', ' → '),
+          'text-anchor="middle" style="fill:#fff;font-weight:600"',
+        )
+        $('plot').innerHTML = svg
+        $('plot').setAttribute(
+          'aria-label',
+          tr('Translation error for ', '平移误差 ') +
+            pick[0] +
+            ', ' +
+            pick[2].toFixed(2) +
+            ' → ' +
+            pick[4].toFixed(2) +
+            ' mm',
+        )
+        $('plot').onclick = (e) => {
+          const xy = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+            $('plot').getScreenCTM().inverse(),
+          )
+          const dist = (p) => Math.hypot(xy.x - X(p[2]), xy.y - Y(p[4]))
+          const group = filtered(),
+            i = group.reduce((best, p, j) => (dist(p) < dist(group[best]) ? j : best), 0)
+          if (dist(group[i]) <= 22) {
+            index = i
+            paint()
+          }
+        }
+        set(
+          'legend',
+          tr(
+            'Select a point. Above the diagonal, ' +
+              r +
+              ' has the larger translation error. Solid dots changed outcome. Dashed lines mark 50 mm.',
+            '点击数据点可查看帧对。对角线上方表示 ' +
+              r +
+              ' 平移误差较大。实心点表示达标状态改变，虚线标记 50 mm。',
+          ),
+        )
+      }
+      function explain() {
+        const answer = D.deck[active],
+          alt = D.deck[(active + 1) % D.deck.length],
+          linked = mode === 2 ? alt : answer
+        buttons(
+          'answers',
+          tr(
+            ['Latency', 'Crossings', 'Turns', 'Worst increase', 'Refit'],
+            ['推理耗时', '跨越阈值', '转弯误差', '最大增幅', '重新拟合'],
+          ),
+          active,
+          (i) => {
+            active = i
+            mode = 0
+            explain()
+          },
+        )
+        const altered =
+          mode === 1 ? answer.text.replace(/\d+(?:\.\d+)?/, (n) => String(Number(n) + 1)) : answer.text
+        set('statement', altered)
+        choose(
+          'mode',
+          tr(
+            ['Original statement', 'Edit the first number', 'Cite the next query'],
+            ['原始结论', '首个数字加一', '替换成下一条回执'],
+          ),
+          mode,
+        )
+        const agrees = linked.key === answer.key && altered === answer.text
+        set('status1', tr('PASS · stored result', '通过 · 构建时实测'))
+        set('status2', agrees ? tr('MATCH', '一致') : tr('MISMATCH', '不一致'))
+        set(
+          'reason1',
+          tr(
+            'The stored bundle is valid for “' + linked.query + '”.',
+            '回执对应的检索词为 “' + linked.query + '”。',
+          ),
+        )
+        set(
+          'reason2',
+          tr(
+            [
+              'This text matches the replayed record.',
+              'The wording contains a number the data did not return.',
+              'A different query has a valid receipt of its own. It cannot support this statement.',
+            ],
+            [
+              '英文结论与复算结果一致。',
+              '数字与复算结果不一致，尽管原始回执仍然有效。',
+              '替换后的回执只对应另一个问题，无法支持这条结论。',
+            ],
+          )[mode],
+        )
+        set(
+          'ids',
+          [
+            linked.scope,
+            '',
+            'query   ' + linked.query,
+            'record  ' + linked.receipt,
+            'bundle  ' + linked.citation,
+            'image   ' + D.pin.sha256,
+            'root    ' + D.pin.stateRoot,
+            '',
+            'node src/replay.mjs verify proof ' + answer.key,
+          ].join('\n'),
+        )
+      }
+      function update() {
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        set('lang', zh ? 'EN' : '中文')
+        set('title', tr('Faster inference, larger errors on turns', '提速后，转弯还准吗？'))
+        set(
+          'lead',
+          tr(
+            'Four Jetson runs favoured INT8. Replay the poses to see why a timing result alone cannot decide whether to switch the default.',
+            '四轮 Jetson 测时中 INT8 均更快。逐对查看两种精度下的位姿误差，就能看出仅靠耗时为何难以决定是否切换默认模型。',
+          ),
+        )
+        let values = [D.deck[0].values, D.deck[1].values, D.deck[2].values]
+        const [lo, hi] = values[0].reductionPercent
+        $('numbers').innerHTML = [
+          [
+            tr('GRAPH MEDIAN · REDUCTION', '推理图耗时中位数降幅'),
+            lo + '–' + hi + '<i>%</i>',
+            tr('4 runs of 64 blocks', '4 轮，每轮 64 个测量区块'),
+          ],
+          [
+            tr('PAIRS WITHIN BOTH LIMITS', '同时满足两项阈值'),
+            values[1].passesBefore + ' → ' + values[1].passesAfter,
+            tr('Out of ' + values[1].records + ' pairs', '共 ' + values[1].records + ' 对，间隔 3 帧'),
+          ],
+          [
+            tr('TURN TRANSLATION ERROR · P95', '转弯平移误差 · P95'),
+            values[2].p95mm.map((x) => x.toFixed(1)).join(' → ') + ' <i>mm</i>',
+            tr('86 reference turns ≥ 5°', '参考转角 ≥ 5° 的 86 对'),
+          ],
+        ]
+          .map(
+            ([a, b, c]) =>
+              '<div><div class="kicker">' + a + '</div><b>' + b + '</b><small>' + c + '</small></div>',
+          )
+          .join('')
+        set('first', tr('01   Compare frame pairs', '01   逐对复核'))
+        set('second', tr('02   What did the receipt verify?', '02   回执究竟验证了什么？'))
+        set(
+          'hint',
+          tr(
+            'Try editing a statement. This offline illustration uses five preverified records. Run the included Node tool for a fresh check.',
+            '试着改动一条结论。这里演示五份已验证记录的比对过程，重新核验可运行随包提供的 Node 程序。',
+          ),
+        )
+        set('try', tr('Test case', '测试方式'))
+        set('r1', tr('Receipt integrity', '回执完整性'))
+        set('r2', tr('Statement and observations', '结论与观测'))
+        set('details', tr('Query, identifiers and command', '检索词、标识与复核命令'))
+        set('method', tr('How to read these figures', '测量方法与局限'))
+        set(
+          'methodtext',
+          tr(
+            'One timing block measures 12 SuperPoint graph launches. TUM xyz and desk use reference poses and registered depth. The fast-turn subset uses the original point order. The tolerance is descriptive. These overlapping frame pairs do not measure full navigation reliability.',
+            '每个测量区块含 12 次 SuperPoint 推理图执行。TUM 的 xyz 和 desk 序列使用参考位姿与配准深度，快速转弯子集保留原始点顺序。两项阈值只用于这次对照。相邻帧对有重叠，不能据此推断实际导航可靠性。',
+          ),
+        )
+        set('source', tr('Measurements and protocol', '原始测量与实验方案'))
+        paint()
+        explain()
+      }
+      $('filter').onchange = (e) => {
+        filter = e.target.selectedIndex
+        index = 0
+        paint()
+      }
+      $('pair').onchange = (e) => {
+        index = e.target.selectedIndex
+        paint()
+      }
+      $('prev').onclick = () => {
+        index = (index + filtered().length - 1) % filtered().length
+        paint()
+      }
+      $('next').onclick = () => {
+        index = (index + 1) % filtered().length
+        paint()
+      }
+      $('lang').onclick = () => {
+        zh = !zh
+        update()
+      }
+      $('mode').onchange = (e) => {
+        mode = e.target.selectedIndex
+        explain()
+      }
+      update()
+    </script>
+  </body>
+</html>

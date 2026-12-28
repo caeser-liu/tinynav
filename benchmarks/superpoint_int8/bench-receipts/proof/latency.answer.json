@@ -1,0 +1,35 @@
+{
+  "claim": {
+    "key": "latency",
+    "query": "orin graph latency",
+    "scope": "AGX Orin / SuperPoint / 1 x 1 x 320 x 424 / CUDA graph",
+    "values": {
+      "blocksPerRun": 64,
+      "launchesPerBlock": 12,
+      "p50us": [
+        2234.584,
+        1888.099
+      ],
+      "reductionPercent": [
+        15.5,
+        17.3
+      ],
+      "wins": [
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    "text": "SuperPoint graph latency fell by 15.5 to 17.3% across four AGX Orin runs. The first run went from 2.235 to 1.888 ms. Each median uses 64 block means of 12 launches. The timer excludes transfers and the rest of the navigation pipeline.",
+    "observations": "e817b639c8ca9f696e10cb2cec643df745a98c47e318436d165d2f04f44285b6"
+  },
+  "citation": {
+    "version": "knolo-verified-answer-v1",
+    "bundleSha256": "sha256-7cd41156474557a8d3853018fa18a50d138a6090a188018abdd600bd6e592be9",
+    "pack": {
+      "byteSha256": "dad2e162f35a7450a945bc859688c67990c3cc1a3e690863c2c57e6e29c45f49",
+      "stateRoot": "sha256-57f1666308d10272dd21184a0a28f7d7dd14ba5ac139a32b926922ebaed8c823"
+    }
+  }
+}

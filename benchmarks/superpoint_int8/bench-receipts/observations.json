@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/caeser-liu/tinynav/tree/323e378dc29e9687518a4a282b10d10515dee498/benchmarks/superpoint_int8",
+  "files": {
+    "results/orin-0.csv": "c38c1cb5665a45afb0207f52f0b3153432399e13b666eb06356db424600f1519",
+    "results/orin-1.csv": "2841bc7dab402f6f646a4b4bca1c60fe9ebea581f325eb5ea2d204097fcb49d1",
+    "results/orin-2.csv": "0ea16577c72cb86164676f60e4079bd47eecf0b9283e83348fa2610e3541906c",
+    "results/orin-3.csv": "2d47f6f8e1dad694d45b203a3b0189f803f1755b7d737d153a2637f39b42118a",
+    "tum/results/desk/pairs.csv": "bed90d8c72b523d6e2050e598b30aa02e22d58af9da0fc344f1ee00bb5132954",
+    "tum/results/xyz/pairs.csv": "032223e04f5839fe529800dd992133ad80cedfbce661dc734a5c749c30a8adcc",
+    "tum/controls/results/rotation/fast.csv": "cab7b342a73db4b4bb5adf7ebe56453daed84a63d1f48da7d399d3352aefbd66"
+  }
+}

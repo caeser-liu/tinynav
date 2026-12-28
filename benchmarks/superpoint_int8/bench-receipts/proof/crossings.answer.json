@@ -1,0 +1,28 @@
+{
+  "claim": {
+    "key": "crossings",
+    "query": "paired threshold crossings",
+    "scope": "TUM xyz + desk / lag 3 / FP16 to INT8 / translation <= 50 mm and rotation <= 2 degrees",
+    "values": {
+      "records": 1380,
+      "passesBefore": 1369,
+      "passesAfter": 1366,
+      "gained": 5,
+      "lost": 8,
+      "p95mm": [
+        24.91,
+        25.37
+      ]
+    },
+    "text": "Of 1380 pairs, 1369 passed with FP16 and 1366 with INT8. The net loss of 3 hides 13 changed decisions. 8 fell outside the limits and 5 moved inside. These are descriptive tolerances chosen for this comparison.",
+    "observations": "e817b639c8ca9f696e10cb2cec643df745a98c47e318436d165d2f04f44285b6"
+  },
+  "citation": {
+    "version": "knolo-verified-answer-v1",
+    "bundleSha256": "sha256-033397469eb754f1770a05c990d8045d8ece2a182bb606dcede093f40a2ef8ae",
+    "pack": {
+      "byteSha256": "dad2e162f35a7450a945bc859688c67990c3cc1a3e690863c2c57e6e29c45f49",
+      "stateRoot": "sha256-57f1666308d10272dd21184a0a28f7d7dd14ba5ac139a32b926922ebaed8c823"
+    }
+  }
+}

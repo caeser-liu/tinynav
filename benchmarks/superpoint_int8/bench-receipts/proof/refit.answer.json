@@ -1,0 +1,52 @@
+{
+  "claim": {
+    "key": "refit",
+    "query": "rpy cauchy refit",
+    "scope": "TUM rpy / lag 3 / reference rotation >= 5 degrees / INT8 base to INT8 Cauchy",
+    "values": {
+      "records": 483,
+      "passesBefore": 470,
+      "passesAfter": 477,
+      "gained": 9,
+      "lost": 2,
+      "p95mm": [
+        27.56,
+        20.89
+      ],
+      "losses": [
+        {
+          "id": "rpy/115-118",
+          "mm": [
+            20.83,
+            35.21
+          ],
+          "degrees": [
+            1.67,
+            2.45
+          ]
+        },
+        {
+          "id": "rpy/122-125",
+          "mm": [
+            18.19,
+            31.82
+          ],
+          "degrees": [
+            1.43,
+            2.11
+          ]
+        }
+      ]
+    },
+    "text": "On a separate 483-turn replay the experimental Cauchy refit lowered INT8 translation p95 from 27.56 to 20.89 mm. 9 more passed, but rpy/115-118 and rpy/122-125 failed the rotation limit. This replay changes the solver and cannot be credited to quantization.",
+    "observations": "e817b639c8ca9f696e10cb2cec643df745a98c47e318436d165d2f04f44285b6"
+  },
+  "citation": {
+    "version": "knolo-verified-answer-v1",
+    "bundleSha256": "sha256-999283a21e518ee48a3bb3cbab1d13c887fbcd8b1f907ab66f5c59e44205053f",
+    "pack": {
+      "byteSha256": "dad2e162f35a7450a945bc859688c67990c3cc1a3e690863c2c57e6e29c45f49",
+      "stateRoot": "sha256-57f1666308d10272dd21184a0a28f7d7dd14ba5ac139a32b926922ebaed8c823"
+    }
+  }
+}
